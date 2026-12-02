@@ -79,11 +79,6 @@ const toFields = (rows, convert) =>
 export const draftToFields = (draft) => {
   // Assumes the draft has already passed validateDraft.
   return {
-    // TODO: title (trimmed), sourceName and sourceURL (toNullIfBlank),
-    //       mealsQty (null when blank, otherwise Number(...)),
-    //       tags (normalizeTags),
-    //       ingredients and modifiedIngredients:
-    //         drop the empty rows first (isRowEmpty), then convert each one
     title: draft.title.trim(),
     sourceName: toNullIfBlank(draft.sourceName),
     sourceURL: toNullIfBlank(draft.sourceURL),
