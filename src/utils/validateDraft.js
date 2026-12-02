@@ -1,15 +1,11 @@
 import { isSafeURL } from "./format";
 import parseQuantity from "./parseQuantity";
 import { UNITS } from "../constants";
-
-const isBlank = (text) => text.trim() === "";
+import { isBlank, isRowEmpty } from "./draft";
 
 const isValidMeals = (text) => /^\d+$/.test(text) && Number(text) >= 1;
 
 const hasKeys = (object) => Object.keys(object).length > 0;
-
-const isRowEmpty = (row) =>
-  [row.quantity, row.unit, row.name, row.note ?? ""].every(isBlank);
 
 const validateRow = (row) => {
   const errors = {};
