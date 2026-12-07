@@ -4,6 +4,7 @@ import { useRecipes } from "../hooks/useRecipes";
 import { createEmptyDraft, draftToFields } from "../utils/draft";
 import { validateDraft } from "../utils/validateDraft";
 import { strings } from "../strings";
+import { TextField } from "../components/TextField";
 
 export function RecipeFormPage() {
   const navigate = useNavigate();
@@ -13,6 +14,8 @@ export function RecipeFormPage() {
   // call it once, on the first render.
   const [draft, setDraft] = useState(createEmptyDraft);
   const [errors, setErrors] = useState({});
+  const updateField = (name, value) =>
+    setDraft((current) => ({ ...current, [name]: value }));
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -34,18 +37,47 @@ export function RecipeFormPage() {
       <h1>{strings.form.newTitle}</h1>
 
       <form onSubmit={handleSubmit} noValidate>
-        <label htmlFor="title">{strings.form.title}</label>
-        <input
-          id="title"
-          type="text"
+        <TextField
+          id={"title"}
+          label={strings.form.title}
           value={draft.title}
-          onChange={(event) => {
-            setDraft({ ...draft, title: event.target.value });
-          }}
-          aria-invalid={Boolean(errors.title)}
-          aria-describedby={errors.title ? "title-error" : undefined}
+          onChange={(value) => updateField("title", value)}
+          error={errors.title && strings.errors[errors.title]}
         />
-        {errors.title && <p id="title-error">{strings.errors[errors.title]}</p>}
+        <TextField
+          id={"sourceURL"}
+          label={strings.form.sourceURL}
+          value={draft.sourceURL}
+          onChange={(value) => updateField("sourceURL", value)}
+          error={
+            errors.sourceURL &&
+            strings.errors.fields.sourceURL[errors.sourceURL]
+          }
+        />
+        <TextField
+          id={"sourceName"}
+          label={strings.form.sourceName}
+          value={draft.sourceName}
+          onChange={(value) => updateField("sourceName", value)}
+          error={errors.sourceName && strings.errors[errors.sourceName]}
+        />
+        <TextField
+          id={"mealsQty"}
+          label={strings.form.mealsQty}
+          value={draft.mealsQty}
+          onChange={(value) => updateField("mealsQty", value)}
+          error={
+            errors.mealsQty && strings.errors.fields.mealsQty[errors.mealsQty]
+          }
+        />
+        <TextField
+          id={"tags"}
+          label={strings.form.tags}
+          value={draft.tags}
+          onChange={(value) => updateField("tags", value)}
+          error={errors.tags && strings.errors[errors.tags]}
+          hint={strings.form.hints.tags}
+        />
 
         <button type="submit">{strings.form.save}</button>
       </form>
