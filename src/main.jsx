@@ -6,7 +6,7 @@ import { ThemeProvider } from "styled-components";
 import { theme } from "./styles/theme.js";
 import { GlobalStyle } from "./styles/GlobalStyle.js";
 import { RecipeListPage } from "./pages/RecipeListPage.jsx";
-import RecipeFormPage from "./pages/RecipeFormPage.jsx";
+import { RecipeFormPage } from "./pages/RecipeFormPage.jsx";
 import { RecipeDetailPage } from "./pages/RecipeDetailPage.jsx";
 import { RecipesProvider } from "./context/RecipesProvider.jsx";
 
@@ -16,7 +16,7 @@ const router = createBrowserRouter([
     element: <App />,
     children: [
       { index: true, element: <RecipeListPage /> }, // homepage
-      { path: "new", element: <RecipeFormPage /> }, // new recipe
+      { path: "recipes/new", element: <RecipeFormPage /> }, // new recipe
       { path: "recipes/:id", element: <RecipeDetailPage /> }, //one recipe
     ],
   },

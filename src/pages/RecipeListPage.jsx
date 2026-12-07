@@ -1,6 +1,7 @@
 import { useRecipes } from "../hooks/useRecipes";
 import { RecipeCard } from "../components/RecipeCard";
 import { strings } from "../strings";
+import { Link } from "react-router";
 
 export function RecipeListPage() {
   const { recipes } = useRecipes();
@@ -8,6 +9,7 @@ export function RecipeListPage() {
   return (
     <>
       <main>
+        <Link to="/recipes/new">{strings.list.newRecipe}</Link>
         <h1>{strings.list.title}</h1>
         {recipes.length === 0 ? (
           <p>{strings.list.empty}</p>
