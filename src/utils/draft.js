@@ -16,6 +16,18 @@ export const createEmptyRow = (withNote = false) => {
   }
 };
 
+export const addRow = (rows, withNote = false) => [
+  ...rows,
+  createEmptyRow(withNote),
+];
+
+export const removeRow = (rows, rowId) => {
+  return rows.filter((item) => item.rowId !== rowId);
+};
+
+export const updateRow = (rows, rowId, field, value) =>
+  rows.map((row) => (row.rowId === rowId ? { ...row, [field]: value } : row));
+
 export const createEmptyDraft = () => {
   return {
     title: "",

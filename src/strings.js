@@ -26,6 +26,23 @@ export const strings = {
     sourceName: "Lähde",
     sourceURL: "Lähteen osoite",
     tags: "Tagit",
+    ingredients: "Ainekset",
+    modifiedIngredients: "Muunnelmat",
+    addIngredient: "Lisää ainesosa",
+    addModifiedIngredient: "Lisää muunnelma",
+    ingredientRow: {
+      quantity: (n) => `Ainesosa ${n}, määrä`,
+      unit: (n) => `Ainesosa ${n}, yksikkö`,
+      name: (n) => `Ainesosa ${n}, nimi`,
+      remove: (n) => `Poista ainesosa ${n}`,
+    },
+    modifiedRow: {
+      quantity: (n) => `Muunnelma ${n}, määrä`,
+      unit: (n) => `Muunnelma ${n}, yksikkö`,
+      name: (n) => `Muunnelma ${n}, nimi`,
+      note: (n) => `Muunnelma ${n}, huomautus`,
+      remove: (n) => `Poista muunnelma ${n}`,
+    },
     hints: {
       tags: "Erota pilkulla, esim. pasta, uuni",
     },
@@ -36,6 +53,8 @@ export const strings = {
     fields: {
       mealsQty: { invalid: "Anna kokonaisluku, vähintään 1" },
       sourceURL: { invalid: "Anna koko osoite, esim. https://esimerkki.fi" },
+      name: { required: "Anna aineen nimi" },
+      quantity: { invalid: "Anna määrä numerona, esim. 0,5" },
     },
   },
 };

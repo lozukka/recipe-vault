@@ -5,6 +5,7 @@ import { createEmptyDraft, draftToFields } from "../utils/draft";
 import { validateDraft } from "../utils/validateDraft";
 import { strings } from "../strings";
 import { TextField } from "../components/TextField";
+import { IngredientEditor } from "../components/IngredientEditor";
 
 export function RecipeFormPage() {
   const navigate = useNavigate();
@@ -69,6 +70,21 @@ export function RecipeFormPage() {
           error={
             errors.mealsQty && strings.errors.fields.mealsQty[errors.mealsQty]
           }
+        />
+        <IngredientEditor
+          legend={strings.form.ingredients}
+          addLabel={strings.form.addIngredient}
+          rows={draft.ingredients}
+          onChange={(rows) => updateField("ingredients", rows)}
+          errors={errors.ingredients}
+        />
+        <IngredientEditor
+          legend={strings.form.modifiedIngredients}
+          addLabel={strings.form.modifiedIngredients}
+          rows={draft.modifiedIngredients}
+          onChange={(rows) => updateField("modifiedIngredients", rows)}
+          errors={errors.modifiedIngredients}
+          withNote={true}
         />
         <TextField
           id={"tags"}
