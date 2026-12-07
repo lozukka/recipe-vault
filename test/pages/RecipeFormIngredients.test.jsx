@@ -288,7 +288,7 @@ describe("RecipeFormPage: ingredient rows", () => {
     });
   });
 });
-/*
+
 describe("RecipeFormPage: modified ingredient rows", () => {
   test("the add button adds a row that has a note field", async () => {
     const { user } = renderForm();
@@ -383,8 +383,8 @@ describe("RecipeFormPage: modified ingredient rows", () => {
 
     expect(screen.getByText("150 g pekonia (lisäys)")).toBeInTheDocument();
   });
-});*/
-/*
+});
+
 describe("RecipeFormPage: a full recipe with ingredients", () => {
   test("both lists go through the whole chain", async () => {
     const { user } = renderForm();
@@ -395,7 +395,11 @@ describe("RecipeFormPage: a full recipe with ingredients", () => {
       name: "makaronia",
     });
     await user.click(addIngredientButton());
-    await fillRow(user, "ingredientRow", 2, { quantity: "0,5", unit: "l", name: "maitoa" });
+    await fillRow(user, "ingredientRow", 2, {
+      quantity: "0,5",
+      unit: "l",
+      name: "maitoa",
+    });
     await user.click(addModifiedButton());
     await fillRow(user, "modifiedRow", 1, {
       quantity: "150",
@@ -424,4 +428,4 @@ describe("RecipeFormPage: a full recipe with ingredients", () => {
       lastCookedAt: null,
     });
   });
-});*/
+});

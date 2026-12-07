@@ -80,7 +80,7 @@ export function RecipeFormPage() {
         />
         <IngredientEditor
           legend={strings.form.modifiedIngredients}
-          addLabel={strings.form.modifiedIngredients}
+          addLabel={strings.form.addModifiedIngredient}
           rows={draft.modifiedIngredients}
           onChange={(rows) => updateField("modifiedIngredients", rows)}
           errors={errors.modifiedIngredients}
