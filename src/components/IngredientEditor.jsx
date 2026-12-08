@@ -98,7 +98,7 @@ export function IngredientEditor({
                 aria-label={labels.remove(n)}
                 onClick={() => onChange(removeRow(rows, row.rowId))}
               >
-                {labels.remove(n)}
+                {strings.form.remove}
               </button>
             </li>
           );

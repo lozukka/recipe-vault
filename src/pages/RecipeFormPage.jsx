@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router";
 import { useRecipes } from "../hooks/useRecipes";
 import { createEmptyDraft, draftToFields } from "../utils/draft";
@@ -14,16 +14,24 @@ export function RecipeFormPage() {
   // The draft starts empty. Passing the function (no parentheses) lets React
   // call it once, on the first render.
   const [draft, setDraft] = useState(createEmptyDraft);
-  const [errors, setErrors] = useState({});
+  const [failedSubmits, setFailedSubmits] = useState(0);
+  const errors = failedSubmits > 0 ? validateDraft(draft) : {};
+
+  const formRef = useRef(null);
+
+  useEffect(() => {
+    if (failedSubmits === 0) return;
+    formRef.current?.querySelector('[aria-invalid="true"]')?.focus();
+  }, [failedSubmits]);
+
   const updateField = (name, value) =>
     setDraft((current) => ({ ...current, [name]: value }));
 
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    const newErrors = validateDraft(draft);
-    if (Object.keys(newErrors).length > 0) {
-      setErrors(newErrors);
+    if (Object.keys(validateDraft(draft)).length > 0) {
+      setFailedSubmits((count) => count + 1);
       return;
     }
 
@@ -37,7 +45,7 @@ export function RecipeFormPage() {
       <Link to="/">{strings.common.backToList}</Link>
       <h1>{strings.form.newTitle}</h1>
 
-      <form onSubmit={handleSubmit} noValidate>
+      <form ref={formRef} onSubmit={handleSubmit} noValidate>
         <TextField
           id={"title"}
           label={strings.form.title}

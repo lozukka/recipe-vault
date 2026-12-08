@@ -30,6 +30,8 @@ export const strings = {
     modifiedIngredients: "Muunnelmat",
     addIngredient: "Lisää ainesosa",
     addModifiedIngredient: "Lisää muunnelma",
+    noUnit: "–",
+    remove: "Poista",
     ingredientRow: {
       quantity: (n) => `Ainesosa ${n}, määrä`,
       unit: (n) => `Ainesosa ${n}, yksikkö`,
