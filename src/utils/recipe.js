@@ -41,3 +41,10 @@ export const createRecipe = (fields) => {
 
   return newRecipe;
 };
+
+export const editRecipe = (recipe, fields) => ({
+  ...createRecipe(fields),
+  id: recipe.id,
+  createdAt: recipe.createdAt,
+  lastCookedAt: recipe.lastCookedAt,
+});
