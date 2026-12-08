@@ -13,6 +13,7 @@ export const strings = {
     notFound: "Reseptiä ei löytynyt",
     openSource: "Avaa lähde",
     createdAt: "Resepti lisätty:",
+    edit: "Muokkaa",
   },
   meals: {
     mealsQuantity: "Annoksia:",
@@ -48,6 +49,8 @@ export const strings = {
     hints: {
       tags: "Erota pilkulla, esim. pasta, uuni",
     },
+    editTitle: "Muokkaa reseptiä",
+    cancel: "Peruuta",
   },
   errors: {
     required: "Tämä kenttä on pakollinen",

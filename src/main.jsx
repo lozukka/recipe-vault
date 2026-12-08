@@ -8,6 +8,7 @@ import { GlobalStyle } from "./styles/GlobalStyle.js";
 import { RecipeListPage } from "./pages/RecipeListPage.jsx";
 import { RecipeFormPage } from "./pages/RecipeFormPage.jsx";
 import { RecipeDetailPage } from "./pages/RecipeDetailPage.jsx";
+import { RecipeEditPage } from "./pages/RecipeEditPage.jsx";
 import { RecipesProvider } from "./context/RecipesProvider.jsx";
 
 const router = createBrowserRouter([
@@ -18,6 +19,7 @@ const router = createBrowserRouter([
       { index: true, element: <RecipeListPage /> }, // homepage
       { path: "recipes/new", element: <RecipeFormPage /> }, // new recipe
       { path: "recipes/:id", element: <RecipeDetailPage /> }, //one recipe
+      { path: "recipes/:id/edit", element: <RecipeEditPage /> }, // edit recipe
     ],
   },
 ]);
