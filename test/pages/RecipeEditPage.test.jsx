@@ -150,7 +150,7 @@ describe("RecipeEditPage", () => {
       expect(queryRow("ingredientRow", "name", 1)).not.toBeInTheDocument();
     });
   });
-  /*
+
   describe("saving changes", () => {
     test("goes to the recipe's page and shows the new title", async () => {
       const { user } = renderEdit([makaroonilaatikko()]);
@@ -258,8 +258,8 @@ describe("RecipeEditPage", () => {
       );
       expect(storedRecipe(recipe.id).tags).toStrictEqual([]);
     });
-  });*/
-  /*
+  });
+
   describe("validation", () => {
     test("an empty title shows the error and changes nothing", async () => {
       const recipe = makaroonilaatikko();
@@ -275,8 +275,8 @@ describe("RecipeEditPage", () => {
       ).toBeInTheDocument();
       expect(storedRecipe(recipe.id)).toStrictEqual(recipe);
     });
-  });*/
-  /*
+  });
+
   describe("cancelling", () => {
     test("the cancel link goes back to the recipe", () => {
       const recipe = makaroonilaatikko();
@@ -299,16 +299,16 @@ describe("RecipeEditPage", () => {
       ).toBeInTheDocument();
       expect(storedRecipe(recipe.id)).toStrictEqual(recipe);
     });
-  });*/
+  });
 });
-/*
+
 describe("the edit link on the recipe's page", () => {
   test("goes to the edit page of that recipe", () => {
     const recipe = makaroonilaatikko();
     renderDetail([recipe]);
 
     expect(
-      screen.getByRole("link", { name: strings.detail.edit }),
+      screen.getByRole("link", { name: strings.form.editTitle }),
     ).toHaveAttribute("href", `/recipes/${recipe.id}/edit`);
   });
-});*/
+});

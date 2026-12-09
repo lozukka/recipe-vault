@@ -23,7 +23,7 @@ export function RecipeDetailPage() {
     <main>
       <Link to="/">{strings.common.backToList}</Link>
       <h1>{recipe.title}</h1>
-      <Link to="/recipes/${id}/edit">{strings.form.editTitle}</Link>
+      <Link to={`/recipes/${recipe.id}/edit`}>{strings.form.editTitle}</Link>
       <p>
         {strings.meals.mealsQuantity} {recipe.mealsQty}
       </p>

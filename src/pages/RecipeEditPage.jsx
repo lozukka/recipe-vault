@@ -3,6 +3,8 @@ import { strings } from "../strings";
 import { useRecipes } from "../hooks/useRecipes";
 import { useNavigate } from "react-router";
 import { editRecipe } from "../utils/recipe";
+import { RecipeForm } from "../components/RecipeForm";
+import { recipeToDraft } from "../utils/draft";
 
 export function RecipeEditPage() {
   const { id } = useParams();
@@ -27,10 +29,11 @@ export function RecipeEditPage() {
       createInitialDraft={() => recipeToDraft(recipe)}
       heading={strings.form.editTitle}
       cancelTo={`/recipes/${recipe.id}`}
+      cancelLabel={strings.form.cancel}
       onSave={(fields) => {
         // TODO: updateRecipe(editRecipe(recipe, fields)), then navigate to the recipe's page
         updateRecipe(editRecipe(recipe, fields));
-        navigate(`/recipes/${recipe.id}/edit`);
+        navigate(`/recipes/${recipe.id}`);
       }}
     />
   );
