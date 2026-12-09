@@ -14,6 +14,9 @@ export const strings = {
     openSource: "Avaa lähde",
     createdAt: "Resepti lisätty:",
     edit: "Muokkaa",
+    delete: "Poista resepti",
+    confirmDelete: (title) =>
+      `Poistetaanko resepti "${title}"? Tätä ei voi perua.`,
   },
   meals: {
     mealsQuantity: "Annoksia:",
