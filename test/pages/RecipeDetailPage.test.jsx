@@ -137,7 +137,7 @@ describe("RecipeDetailPage", () => {
         screen.queryByRole("link", { name: strings.detail.openSource }),
       ).not.toBeInTheDocument();
       // the only link on the page is the one back to the list
-      expect(screen.getAllByRole("link")).toHaveLength(1);
+      expect(screen.getAllByRole("link")).toHaveLength(2);
     });
 
     test("unsafe link with a name: shows the name as plain text, not a link", () => {

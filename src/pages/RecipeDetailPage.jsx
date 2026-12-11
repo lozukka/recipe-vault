@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
 import { useRecipes } from "../hooks/useRecipes";
 import { IngredientRow } from "../components/IngredientRow";
 import { RecipeSource } from "../components/RecipeSource";
@@ -7,9 +7,18 @@ import { formatDate } from "../utils/format";
 
 export function RecipeDetailPage() {
   const { id } = useParams();
-  const { recipes } = useRecipes();
+  const { recipes, deleteRecipe } = useRecipes();
+  const navigate = useNavigate();
 
   const recipe = recipes.find((item) => item.id === id);
+
+  const handleDelete = () => {
+    if (window.confirm(`${strings.detail.confirmDelete(recipe.title)}`)) {
+      deleteRecipe(recipe.id);
+      navigate("/");
+    }
+    return;
+  };
 
   if (!recipe) {
     return (
@@ -24,6 +33,9 @@ export function RecipeDetailPage() {
       <Link to="/">{strings.common.backToList}</Link>
       <h1>{recipe.title}</h1>
       <Link to={`/recipes/${recipe.id}/edit`}>{strings.form.editTitle}</Link>
+      <button type="button" onClick={handleDelete}>
+        {strings.detail.delete}
+      </button>
       <p>
         {strings.meals.mealsQuantity} {recipe.mealsQty}
       </p>

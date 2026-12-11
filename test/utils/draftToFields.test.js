@@ -310,7 +310,6 @@ describe("draftToFields", () => {
   });
 });
 
-/*
 // The best test of the pair: recipe -> draft -> fields -> recipe.
 // id and createdAt are made again by createRecipe, and lastCookedAt is not in
 // the form, so the edit page has to carry those three over from the old recipe.
@@ -360,4 +359,4 @@ describe("round trip: recipeToDraft and draftToFields", () => {
       expect(roundTrip(recipe)).toStrictEqual(expectedAfterTrip(recipe));
     },
   );
-});*/
+});

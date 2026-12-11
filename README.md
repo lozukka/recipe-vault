@@ -68,3 +68,8 @@ A personal recipe manager that pulls your saved recipes from anywhere into one s
 - **useEffect:** Saving is a useEffect in the provider, so the reducer stays pure and every change is saved automatically.
 - **Components:** They use named functions (addRecipe, updateRecipe, deleteRecipe) and never see the action shapes.
 - **createRecipe:** createRecipe runs before dispatching so the reducer stays pure and deterministic.
+
+### Testing
+
+- **Pure logic is tested first, with tables of inputs and expected results,** including awkward values (`0`, empty text, `"1e3"`, `javascript:`).
+- **Components are tested through the user's eyes,** by label, role and text, from typing to the saved data. Tests build recipes with `createRecipe`, so they match what the app really stores.
