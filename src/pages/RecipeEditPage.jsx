@@ -14,7 +14,6 @@ export function RecipeEditPage() {
   const recipe = recipes.find((item) => item.id === id);
 
   if (!recipe) {
-    // TODO: the not-found state, like on the detail page
     return (
       <main>
         <p>{strings.detail.notFound}</p>
@@ -31,7 +30,6 @@ export function RecipeEditPage() {
       cancelTo={`/recipes/${recipe.id}`}
       cancelLabel={strings.form.cancel}
       onSave={(fields) => {
-        // TODO: updateRecipe(editRecipe(recipe, fields)), then navigate to the recipe's page
         updateRecipe(editRecipe(recipe, fields));
         navigate(`/recipes/${recipe.id}`);
       }}
