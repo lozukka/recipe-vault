@@ -24,18 +24,51 @@ export const matchesQuery = (recipe, query) => {
   return words.every((word) => texts.some((text) => text.includes(word)));
 };
 
-export const filterByTags = (recipes, selectedTags) => {
-  // TODO: only the recipes that have ALL the selected tags. None selected = all.
-};
+export const filterByTags = (recipes, selectedTags) =>
+  recipes.filter((recipe) =>
+    selectedTags.every((tag) => recipe.tags.includes(tag)),
+  );
 
 export const getAllTags = (recipes) => {
-  // TODO: the unique tags with how many recipes use each, sorted alphabetically (fi)
+  const counts = new Map();
+
+  recipes.forEach((recipe) => {
+    recipe.tags.forEach((tag) => {
+      counts.set(tag, (counts.get(tag) ?? 0) + 1);
+    });
+  });
+  return [...counts]
+    .map(([tag, count]) => ({ tag, count }))
+    .sort((a, b) => a.tag.localeCompare(b.tag, "fi"));
 };
 
-export const sortRecipes = (recipes) => {
-  // TODO: a NEW list, alphabetical by title (fi). Don't change the old one.
+const byTitle = (a, b) => a.title.localeCompare(b.title, "fi");
+
+const byLastCooked = (a, b) => {
+  const aNever = !a.lastCookedAt;
+  const bNever = !b.lastCookedAt;
+
+  if (aNever && bNever) return byTitle(a, b); // neither cooked: by title
+  if (aNever) return -1; // only a never cooked: a first
+  if (bNever) return 1; // only b never cooked: b first
+
+  if (a.lastCookedAt < b.lastCookedAt) return -1; // a is older: a first
+  if (a.lastCookedAt > b.lastCookedAt) return 1; // b is older: b first
+
+  return byTitle(a, b); // same date: by title
 };
 
-export const findRecipes = (recipes, { query = "", tags = [] }) => {
-  // TODO: filter by tags, then by query, then sort
+export const sortRecipes = (recipes, sort = "title") => {
+  const compare = sort === "lastCooked" ? byLastCooked : byTitle;
+
+  return [...recipes].sort(compare);
 };
+
+export const findRecipes = (
+  recipes,
+  { query = "", tags = [], sort = "title" } = {},
+) =>
+  sortRecipes(
+    filterByTags(recipes, tags).filter((recipe) => matchesQuery(recipe, query)),
+    sort,
+  );
