@@ -73,3 +73,11 @@ A personal recipe manager that pulls your saved recipes from anywhere into one s
 
 - **Pure logic is tested first, with tables of inputs and expected results,** including awkward values (`0`, empty text, `"1e3"`, `javascript:`).
 - **Components are tested through the user's eyes,** by label, role and text, from typing to the saved data. Tests build recipes with `createRecipe`, so they match what the app really stores.
+
+### Search and filtering
+
+- **A search looks at the title, the source name, the tags and the ingredient names** of both lists. It deliberately ignores quantities, units and notes, so searching for `dl` doesn't match every recipe that uses a deciliter.
+- **Word endings are not handled yet.** A search for `tomaatti` doesn't find `tomaatteja`, although `tomaat` does. A "forgiving" rule (also trying the search without its last letter) was left out on purpose, because it also adds false matches. It will be decided after using the plain rule on real recipes.
+- **Selecting several tags narrows the list:** a recipe needs all of the selected tags. The tag buttons show how many recipes use each tag, counted over all recipes, so the numbers don't jump around while filtering.
+- **The search, the tags and the sort live in the web address** (`/?q=kana&tags=pasta&tags=uuni&sort=lastCooked`). The browser's back button, a reload and a bookmark all keep them. Typing replaces the history entry, so back doesn't step through every letter.
+- **The result count is announced to screen readers,** and the tag buttons are toggle buttons that announce whether they are pressed.
