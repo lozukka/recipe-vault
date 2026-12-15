@@ -6,6 +6,10 @@ export const strings = {
     title: "Reseptit",
     empty: "Ei reseptejä",
     newRecipe: "Lisää resepti",
+    search: "Hae reseptejä",
+    noResults: "Ei hakutuloksia",
+    clearSearch: "Tyhjennä haku",
+    resultCount: (count) => (count === 1 ? "1 resepti" : `${count} reseptiä`),
   },
   detail: {
     ingredients: "Ainekset",
