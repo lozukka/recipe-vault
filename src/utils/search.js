@@ -72,3 +72,13 @@ export const findRecipes = (
     filterByTags(recipes, tags).filter((recipe) => matchesQuery(recipe, query)),
     sort,
   );
+
+export const includeSelected = (tags, selected) => {
+  const existing = new Set(tags.map(({ tag }) => tag));
+
+  const missing = [...new Set(selected)]
+    .filter((tag) => !existing.has(tag))
+    .map((tag) => ({ tag, count: 0 }));
+
+  return [...tags, ...missing].sort((a, b) => a.tag.localeCompare(b.tag, "fi"));
+};

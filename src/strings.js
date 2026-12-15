@@ -8,7 +8,8 @@ export const strings = {
     newRecipe: "Lisää resepti",
     search: "Hae reseptejä",
     noResults: "Ei hakutuloksia",
-    clearSearch: "Tyhjennä haku",
+    clearFilters: "Tyhjennä haku",
+    filterByTag: "Suodata tageilla",
     resultCount: (count) => (count === 1 ? "1 resepti" : `${count} reseptiä`),
   },
   detail: {

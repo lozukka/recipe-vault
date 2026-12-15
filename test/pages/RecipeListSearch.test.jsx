@@ -9,7 +9,7 @@ import { saveRecipes } from "../../src/utils/storage";
 import { strings } from "../../src/strings";
 
 // Strings these tests expect to exist in strings.js:
-//   strings.list.title, .empty, .search, .noResults, .clearSearch
+//   strings.list.title, .empty, .search, .noResults, .clearFilters
 //   strings.list.resultCount(count)   "1 resepti" / "3 reseptiä"
 
 beforeEach(() => {
@@ -82,7 +82,7 @@ const cardTitles = () =>
 const address = () => screen.getByTestId("address");
 
 const clearButton = () =>
-  screen.getByRole("button", { name: strings.list.clearSearch });
+  screen.getByRole("button", { name: strings.list.clearFilters });
 
 describe("RecipeListPage: search", () => {
   describe("the search box", () => {
