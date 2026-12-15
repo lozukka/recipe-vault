@@ -1,4 +1,4 @@
-import { Link, useNavigate, useParams } from "react-router";
+import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { useRecipes } from "../hooks/useRecipes";
 import { IngredientRow } from "../components/IngredientRow";
 import { RecipeSource } from "../components/RecipeSource";
@@ -6,6 +6,9 @@ import { strings } from "../strings";
 import { formatDate } from "../utils/format";
 
 export function RecipeDetailPage() {
+  const location = useLocation();
+  const listSearch = location.state?.listSearch ?? "";
+
   const { id } = useParams();
   const { recipes, deleteRecipe } = useRecipes();
   const navigate = useNavigate();
@@ -30,7 +33,7 @@ export function RecipeDetailPage() {
   }
   return (
     <main>
-      <Link to="/">{strings.common.backToList}</Link>
+      <Link to={`/${listSearch}`}>{strings.common.backToList}</Link>
       <h1>{recipe.title}</h1>
       <Link to={`/recipes/${recipe.id}/edit`}>{strings.form.editTitle}</Link>
       <button type="button" onClick={handleDelete}>

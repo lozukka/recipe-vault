@@ -10,6 +10,7 @@ export const strings = {
     noResults: "Ei hakutuloksia",
     clearFilters: "Tyhjennä haku",
     filterByTag: "Suodata tageilla",
+    sortByLastCooked: "Unohtuneet reseptit",
     resultCount: (count) => (count === 1 ? "1 resepti" : `${count} reseptiä`),
   },
   detail: {

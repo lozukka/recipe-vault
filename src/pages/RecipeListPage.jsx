@@ -16,53 +16,54 @@ export function RecipeListPage() {
 
   const selectedTags = searchParams.getAll("tags");
   const tagChoices = includeSelected(getAllTags(recipes), selectedTags);
-  const results = findRecipes(recipes, { query, tags: selectedTags });
+  const sort =
+    searchParams.get("sort") === "lastCooked" ? "lastCooked" : "title";
+  const results = findRecipes(recipes, { query, tags: selectedTags, sort });
+
+  const updateAddress = (change) => {
+    setSearchParams(
+      (previous) => {
+        const next = new URLSearchParams(previous);
+        change(next);
+        return next;
+      },
+      { replace: true },
+    );
+  };
 
   const changeQuery = (value) => {
     setText(value);
-    setSearchParams(
-      (previous) => {
-        const next = new URLSearchParams(previous); // a copy
-        if (value.trim()) next.set("q", value);
-        else next.delete("q"); // a blank search leaves no "?q="
-        return next;
-      },
-      { replace: true },
-    );
+    updateAddress((next) => {
+      if (value.trim()) next.set("q", value);
+      else next.delete("q"); // a blank search leaves no "?q="
+    });
   };
 
   const toggleTag = (tag) => {
-    setSearchParams(
-      (previous) => {
-        const next = new URLSearchParams(previous);
-        // TODO 1: take the current tags out of `next`, add or remove `tag`,
-        //         and write the new list back with append (see hints)
-        const current = next.getAll("tags");
-        const updated = current.includes(tag)
-          ? current.filter((item) => item !== tag)
-          : [...current, tag];
+    updateAddress((next) => {
+      const current = next.getAll("tags");
+      const updated = current.includes(tag)
+        ? current.filter((item) => item !== tag) // selected: remove it
+        : [...current, tag]; // not selected: add it
 
-        next.delete("tags");
-        updated.forEach((item) => next.append("tags", item));
+      next.delete("tags"); // remove every "tags" entry...
+      updated.forEach((item) => next.append("tags", item)); // ...write the list back
+    });
+  };
 
-        return next;
-      },
-      { replace: true },
-    );
+  const toggleSort = () => {
+    updateAddress((next) => {
+      if (sort === "lastCooked") next.delete("sort");
+      else next.set("sort", "lastCooked");
+    });
   };
 
   const clearFilters = () => {
-    // TODO 2: empty the text, and remove both "q" and "tags" from the address
     setText("");
-    setSearchParams(
-      (previous) => {
-        const next = new URLSearchParams(previous);
-        next.delete("q");
-        next.delete("tags");
-        return next;
-      },
-      { replace: true },
-    );
+    updateAddress((next) => {
+      next.delete("q");
+      next.delete("tags");
+    });
   };
 
   return (
@@ -87,6 +88,14 @@ export function RecipeListPage() {
               selected={selectedTags}
               onToggle={toggleTag}
             />
+            <label>
+              <input
+                type="checkbox"
+                checked={sort === "lastCooked"}
+                onChange={toggleSort}
+              />
+              {strings.list.sortByLastCooked}
+            </label>
           </form>
 
           <p aria-live="polite">{strings.list.resultCount(results.length)}</p>

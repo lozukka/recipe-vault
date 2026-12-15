@@ -1,10 +1,12 @@
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { strings } from "../strings";
 import { formatDate } from "../utils/format";
 
 export function RecipeCard({ recipe }) {
+  const location = useLocation();
+
   return (
-    <Link to={`/recipes/${recipe.id}`}>
+    <Link to={`/recipes/${recipe.id}`} state={{ listSearch: location.search }}>
       <h2>{recipe.title}</h2>
       <div>
         <p>
