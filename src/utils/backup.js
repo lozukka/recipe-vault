@@ -1,4 +1,4 @@
-import { STORAGE_KEY, BACKUP_KEY, STORAGE_VERSION, UNITS } from "../constants";
+import { STORAGE_VERSION, UNITS } from "../constants";
 import { editRecipe } from "./recipe";
 
 export const createBackupFile = (recipes, date = new Date()) => ({
