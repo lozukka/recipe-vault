@@ -107,7 +107,7 @@ describe("createBackupFile", () => {
     expect(() => createBackupFile(recipes)).not.toThrow();
   });
 });
-/*
+
 describe("findRecipeProblem", () => {
   // Gives null when the recipe is fine, otherwise the name of the first field
   // that is wrong. The fields are checked in this order: id, title, createdAt,
@@ -241,8 +241,8 @@ describe("findRecipeProblem", () => {
       expect(findRecipeProblem(recipe)).toBe("modifiedIngredients");
     });
   });
-});*/
-/*
+});
+
 describe("parseBackup", () => {
   describe("a file that is not usable", () => {
     test.each([
@@ -429,7 +429,7 @@ describe("parseBackup", () => {
       });
     });
   });
-});*/
+});
 
 describe("mergeRecipes", () => {
   const pasta = () => createRecipe({ title: "Pasta" });
