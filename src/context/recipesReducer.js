@@ -1,3 +1,5 @@
+import { mergeRecipes } from "../utils/backup";
+
 export const recipesReducer = (state, action) => {
   const recipes = state;
 
@@ -16,5 +18,8 @@ export const recipesReducer = (state, action) => {
       return recipes.filter((recipe) => recipe.id !== action.id);
     default:
       throw new Error(`Unknown action: ${action.type}`);
+
+    case "imported":
+      return mergeRecipes(recipes, action.recipes).recipes;
   }
 };
