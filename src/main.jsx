@@ -10,6 +10,7 @@ import { RecipeFormPage } from "./pages/RecipeFormPage.jsx";
 import { RecipeDetailPage } from "./pages/RecipeDetailPage.jsx";
 import { RecipeEditPage } from "./pages/RecipeEditPage.jsx";
 import { RecipesProvider } from "./context/RecipesProvider.jsx";
+import { BackupPage } from "./pages/BackupPage.jsx";
 
 const router = createBrowserRouter([
   {
@@ -20,6 +21,7 @@ const router = createBrowserRouter([
       { path: "recipes/new", element: <RecipeFormPage /> }, // new recipe
       { path: "recipes/:id", element: <RecipeDetailPage /> }, //one recipe
       { path: "recipes/:id/edit", element: <RecipeEditPage /> }, // edit recipe
+      { path: "backup", element: <BackupPage /> }, //backup page
     ],
   },
 ]);

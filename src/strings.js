@@ -12,6 +12,15 @@ export const strings = {
     filterByTag: "Suodata tageilla",
     sortByLastCooked: "Unohtuneet reseptit",
     resultCount: (count) => (count === 1 ? "1 resepti" : `${count} reseptiä`),
+    backup: "Varmuuskopio",
+  },
+  backup: {
+    title: "Varmuuskopio",
+    exportHeading: "Vie reseptit",
+    exportButton: "Lataa varmuuskopio",
+    exportCount: (count) => `${count} reseptiä viedään`,
+    exportEmpty: "Ei vietäviä reseptejä",
+    exported: (filename) => `Ladattu tiedosto ${filename}`,
   },
   detail: {
     ingredients: "Ainekset",

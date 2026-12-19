@@ -70,6 +70,7 @@ export function RecipeListPage() {
     <main>
       <h1>{strings.list.title}</h1>
       <Link to="/recipes/new">{strings.list.newRecipe}</Link>
+      <Link to="/backup">{strings.list.backup}</Link>
 
       {recipes.length === 0 ? (
         <p>{strings.list.empty}</p>
